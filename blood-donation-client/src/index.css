@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+    /* Primary: blood/donation red. Secondary: accent blue. */
+    --color-primary: #D32F2F;
+    /* deep red */
+    --color-secondary: #1565C0;
+    /* strong blue */
+    --color-primary-contrast: #ffffff;
+}
+
+/* Keep daisyUI/theme usage if present; provide fallbacks. */
+@theme {
+    --color-primary: var(--color-primary);
+    --color-secondary: var(--color-secondary);
+}
+
+body {
+    @apply min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-red-200 selection:text-slate-900;
+}
+
+.dark body {
+    @apply bg-slate-950 text-slate-100 selection:bg-red-800 selection:text-slate-100;
+}
+
+[class*="shadow-"] {
+    @apply shadow-sm;
+}
+
+/* Dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
